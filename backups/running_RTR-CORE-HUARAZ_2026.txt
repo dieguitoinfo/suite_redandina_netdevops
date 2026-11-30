@@ -1,0 +1,126 @@
+Building configuration...
+
+Current configuration : 1553 bytes
+!
+upgrade fpd auto
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname RTR-CORE-HUARAZ
+!
+boot-start-marker
+boot-end-marker
+!
+logging message-counter syslog
+!
+no aaa new-model
+ip source-route
+no ip icmp rate-limit unreachable
+ip cef
+!
+!
+!
+!
+no ip domain lookup
+ip domain name redandina.local
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+username admin privilege 15 secret 5 $1$SIwZ$M5Opcd4/5z.uxVhTxitmj0
+archive
+ log config
+  hidekeys
+! 
+!
+!
+!
+!
+ip tcp synwait-time 5
+ip ssh version 2
+!
+!
+!
+!
+interface Loopback10
+ description Huaraz - Gestion
+ ip address 10.1.10.1 255.255.255.255
+!
+interface Loopback20
+ description Huaraz - Clientes
+ ip address 10.1.20.1 255.255.255.255
+!
+interface Loopback30
+ description Huaraz - Servicios
+ ip address 10.1.30.1 255.255.255.255
+!
+interface FastEthernet0/0
+ description Gestion Huaraz
+ ip address 192.168.1.1 255.255.255.0
+ duplex half
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.1.10.1 0.0.0.0 area 0
+ network 10.1.20.1 0.0.0.0 area 0
+ network 10.1.30.1 0.0.0.0 area 0
+ network 192.168.1.0 0.0.0.255 area 0
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+!
+!
+no cdp log mismatch duplex
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+gatekeeper
+ shutdown
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line vty 0 4
+ login local
+ transport input ssh
+!
+end
+
