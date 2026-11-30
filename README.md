@@ -6,7 +6,7 @@ Proyecto práctico para administrar cinco routers Cisco IOS de la región Áncas
 
 En GNS3 conecta RTR-CORE-HUARAZ y los cuatro routers de sucursal a un switch Ethernet común. Conecta también el contenedor `Python-Go-Perl-PHP-1` y el nodo NAT. Configura el adaptador de cada router como FastEthernet0/1 y el contenedor como eth0.
 
-| Router | Gestión Fa0/1 | Loopback10 | Loopback20 | Loopback30 | Sede |
+| Router | Gestión Fa0/0 | Loopback10 | Loopback20 | Loopback30 | Sede |
 |---|---|---|---|---|---|
 | RTR-CORE-HUARAZ | 192.168.1.1/24 | 10.1.10.1/32 | 10.1.20.1/32 | 10.1.30.1/32 | Huaraz |
 | RTR-SUC-CARAZ | 192.168.1.2/24 | 10.2.10.1/32 | 10.2.20.1/32 | 10.2.30.1/32 | Caraz |
